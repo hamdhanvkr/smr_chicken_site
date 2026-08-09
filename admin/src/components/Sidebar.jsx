@@ -27,7 +27,9 @@ function Sidebar() {
   const isActive = (path) => location.pathname === path;
 
   const handleLogout = () => {
-    localStorage.removeItem("adminToken");
+    sessionStorage.removeItem("adminToken");
+    sessionStorage.removeItem("adminEmail");
+
     setMobileOpen(false);
     navigate("/");
   };
@@ -60,9 +62,8 @@ function Sidebar() {
 
       {/* SIDEBAR CONTAINER */}
       <aside
-        className={`fixed md:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-slate-200/80 text-slate-600 flex flex-col justify-between transition-transform duration-300 ease-in-out shadow-xl md:shadow-none ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-        }`}
+        className={`fixed md:sticky top-0 left-0 z-40 h-screen w-64 bg-white border-r border-slate-200/80 text-slate-600 flex flex-col justify-between transition-transform duration-300 ease-in-out shadow-xl md:shadow-none ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+          }`}
       >
         {/* TOP SECTION: BRAND LOGO & NAV */}
         <div>
@@ -112,11 +113,10 @@ function Sidebar() {
                   key={item.name}
                   to={item.path}
                   onClick={handleItemClick}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
-                    active
-                      ? "bg-red-600 text-white shadow-md shadow-red-600/20 font-bold"
-                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                  }`}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${active
+                    ? "bg-red-600 text-white shadow-md shadow-red-600/20 font-bold"
+                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    }`}
                 >
                   <span className={`text-base ${active ? "text-white" : "text-slate-400"}`}>
                     {item.icon}

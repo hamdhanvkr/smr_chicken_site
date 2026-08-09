@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoute() {
-    const token = localStorage.getItem("adminToken");
+    const token = sessionStorage.getItem("adminToken");
 
     if (!token) {
         return <Navigate to="/" replace />;
