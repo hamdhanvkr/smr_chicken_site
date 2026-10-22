@@ -13,6 +13,8 @@ console.log({
     password: process.env.DB_PASSWORD ? "YES" : "NO"
 });
 
+console.log("Maintenance Mode:", process.env.MAINTENANCE_MODE);
+
 async function startServer() {
 
     await initDatabase();
