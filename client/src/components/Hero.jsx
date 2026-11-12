@@ -125,7 +125,7 @@ function Hero() {
                                 Freshness
                             </span>
                             ,<br />
-                            Quality You Can Taste.
+                            Quality You Can Tastes.
                         </h1>
 
                         {/* Subtext */}
