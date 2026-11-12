@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smrchicken.com/sitemap.xml
+Sitemap: https://www.smrchicken.com/sitemap.xml
