@@ -16,6 +16,9 @@ app.use(cors({
     credentials: true
 }));
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 const MAINTENANCE_MODE =
     process.env.MAINTENANCE_MODE === "true";
 
